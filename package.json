@@ -1,0 +1,15 @@
+{
+  "name": "dofus-outils",
+  "version": "0.1.0",
+  "description": "Outils Dofus 3 hors jeu : optimiseur de stuff, élevage de montures.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "donnees": "node scripts/telecharger-donnees.mjs",
+    "serve": "python -m http.server 8000"
+  },
+  "dependencies": {
+    "highs": "^1.8.0"
+  }
+}

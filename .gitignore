@@ -1,0 +1,6 @@
+node_modules/
+# Données du jeu téléchargées (npm run donnees) : régénérables, non versionnées
+data/
+.DS_Store
+Thumbs.db
+*.log
