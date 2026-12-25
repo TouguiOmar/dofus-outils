@@ -32,9 +32,29 @@ const PAR_TYPE = {
   familier: 'familier',
   montilier: 'familier',
   monture: 'familier',
+  // Montures : même emplacement que le familier. Stats telles que données par l'API (à contrôler en jeu).
+  dragodinde: 'familier',
+  muldo: 'familier',
+  volkorne: 'familier',
 };
+
+// Types connus mais sans intérêt pour le stuff du personnage : ignorés sans être signalés.
+const TYPES_IGNORES = [
+  'compagnon',
+  'fers de percepteur',
+  'tunique de percepteur',
+  'banniere de percepteur',
+  'poignards de percepteur',
+  'cuirasses de percepteur',
+  'coffres de percepteur',
+  'sacoches de percepteur',
+];
 
 export function emplacementDepuisType(nomType, estArme = false) {
   if (estArme) return 'arme';
   return PAR_TYPE[norm(nomType)] ?? null;
+}
+
+export function typeIgnore(nomType) {
+  return TYPES_IGNORES.includes(norm(nomType));
 }

@@ -6,7 +6,7 @@
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import { statDepuisEffet } from '../commun/correspondance.js';
-import { emplacementDepuisType } from '../optimiseur/moteur/emplacements.js';
+import { emplacementDepuisType, typeIgnore } from '../optimiseur/moteur/emplacements.js';
 
 const API = 'https://api.dofusdu.de/dofus3/v1/fr';
 const DOSSIER = new URL('../data/', import.meta.url);
@@ -40,6 +40,7 @@ const jsonLignes = (liste) => '[\n' + liste.map((x) => JSON.stringify(x)).join('
 const nonReconnus = new Map();
 const typesInconnus = new Map();
 const exemplesConditions = [];
+const exemplesMontures = [];
 
 // Objets
 const brutsObjets = await telecharger(`${API}/items/equipment/all`);
@@ -47,8 +48,14 @@ const listeObjets = Array.isArray(brutsObjets) ? brutsObjets : brutsObjets.items
 const objets = [];
 for (const b of listeObjets) {
   const emplacement = emplacementDepuisType(b.type?.name, b.is_weapon);
-  if (!emplacement) { compter(typesInconnus, b.type?.name ?? '?'); continue; }
+  if (!emplacement) {
+    if (!typeIgnore(b.type?.name)) compter(typesInconnus, b.type?.name || `(vide) ${b.name} #${b.ankama_id}`);
+    continue;
+  }
   if (b.conditions && exemplesConditions.length < 40) exemplesConditions.push({ id: b.ankama_id, nom: b.name, conditions: b.conditions });
+  if (['dragodinde', 'muldo', 'volkorne'].includes((b.type?.name ?? '').toLowerCase()) && exemplesMontures.length < 3) {
+    exemplesMontures.push({ id: b.ankama_id, nom: b.name, niveau: b.level, effets: (b.effects ?? []).map((e) => e.formatted) });
+  }
   objets.push({
     id: b.ankama_id,
     nom: b.name,
@@ -82,6 +89,10 @@ await writeFile(new URL('conditions-exemples.json', DOSSIER), JSON.stringify(exe
 
 console.log(`\n${objets.length} objets (sur ${listeObjets.length}) et ${panoplies.length} panoplies écrits dans data/.`);
 console.log(`${exemplesConditions.length} exemples de conditions dans data/conditions-exemples.json.`);
+if (exemplesMontures.length) {
+  console.log('\nExemples de montures (stats données par l\'API, à comparer avec le jeu) :');
+  for (const m of exemplesMontures) console.log(`  ${m.nom} (niv. ${m.niveau}) : ${m.effets.join(' ; ') || 'aucun effet'}`);
+}
 const afficher = (titre, map) => {
   if (map.size === 0) return;
   console.log(`\n${titre}`);

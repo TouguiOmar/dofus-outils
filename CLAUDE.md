@@ -32,14 +32,18 @@ Commandes (lancées par l'utilisateur) : `npm install`, `npm test` (node:test), 
 - `solveur.js` : `optimiser(highs, params, {objets, panoplies}, {alternatives})` ; l'instance HiGHS est injectée.
 - `totaux.js` : totaux de stats (objets + bonus de panoplie + stats de base), jet max/moyen/min.
 - `emplacements.js` : emplacements et capacités (2 anneaux, 6 Dofus/trophées) ; type API → emplacement.
-- `conditions.js` : lecteur de conditions — **format supposé, jamais vérifié** sur un vrai objet.
+- `conditions.js` : lecteur de conditions — format vérifié sur de vrais objets. Les conditions « OU »
+  (ex. Dagues Lassay : Agi > 249 ou Force > 249) et celles hors stats (« Niveau d'alignement ») sont
+  « non supportées » : l'objet est écarté par défaut.
 
 ## État (au 25/12/2026)
 
-- [x] Étape 1 : données, modèle, solveur, tests — écrits, **pas encore exécutés** par l'utilisateur.
-- [ ] Vérifier avec l'utilisateur : sortie de `npm test`, sortie de `npm run donnees` (types d'objets et effets
-      non reconnus à ajouter dans `emplacements.js` / `correspondance.js`), exemples réels de
-      `data/conditions-exemples.json` pour corriger `conditions.js`.
+- [x] Étape 1 : données, modèle, solveur, tests — 16 tests OK, 3569 objets / 961 panoplies téléchargés.
+- [x] Format des conditions vérifié sur `data/conditions-exemples.json`.
+- [x] Types non reconnus traités : montures (Dragodinde, Muldo, Volkorne) → emplacement familier ;
+      Compagnon et objets de Percepteur ignorés (`TYPES_IGNORES`). Effets non reconnus restants = modificateurs
+      de sorts ou textes, pas des stats : rien à ajouter.
+- [ ] Vérifier que les stats de montures données par l'API correspondent au jeu (niveau max ?).
 - [ ] Étape 2 : interface web (niveau, profils de poids Terre/Feu/Eau/Air/multi/tank, contraintes, objets
       imposés/exclus, résultat avec icônes, totaux, panoplies actives, alternatives). HiGHS dans le navigateur :
       charger le build de `node_modules/highs` avec `locateFile` pour le `.wasm`, idéalement dans un Web Worker.

@@ -1,9 +1,9 @@
 // Lecture des conditions d'équipement (ex. « PA < 12 ») depuis l'API.
 //
-// ⚠ Le format exact n'a pas encore été vu sur un vrai objet : ce lecteur accepte la forme supposée
-//   { relation: 'and', children: [ { condition: { operator: '<', int_value: 12, element: { name: 'PA' } } } ] }
-//   et toute forme qu'il ne comprend pas est marquée « non supportée » (jamais devinée).
-//   Le script de téléchargement enregistre des exemples réels dans data/conditions-exemples.json.
+// Format vérifié sur les exemples réels (data/conditions-exemples.json, 25/12/2026) :
+//   feuille : { is_operand: true, condition: { operator: '<', int_value: 12, element: { name: 'PA', id: 12 } } }
+//   nœud    : { is_operand: false, relation: 'and' | 'or', children: [ ... ] }  (imbrications possibles)
+// Opérateurs vus : '<' et '>' (stricts). Toute forme non comprise est marquée « non supportée » (jamais devinée).
 //
 // Seules les conditions « ET » sur des stats sont prises en compte par l'optimiseur.
 import { statDepuisEffet } from '../../commun/correspondance.js';

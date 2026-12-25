@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { statDepuisEffet } from '../commun/correspondance.js';
 import { analyserConditions } from '../optimiseur/moteur/conditions.js';
-import { emplacementDepuisType } from '../optimiseur/moteur/emplacements.js';
+import { emplacementDepuisType, typeIgnore } from '../optimiseur/moteur/emplacements.js';
 import { calculerTotaux, valeurEffet } from '../optimiseur/moteur/totaux.js';
 
 test('correspondance des effets', () => {
@@ -19,6 +19,13 @@ test('emplacements', () => {
   assert.equal(emplacementDepuisType('Trophée'), 'dofus');
   assert.equal(emplacementDepuisType('Épée', true), 'arme');
   assert.equal(emplacementDepuisType('Idole'), null);
+  assert.equal(emplacementDepuisType('Muldo'), 'familier');
+  assert.equal(emplacementDepuisType('Volkorne'), 'familier');
+  assert.equal(emplacementDepuisType('Dragodinde'), 'familier');
+  assert.equal(emplacementDepuisType('Compagnon'), null);
+  assert.equal(typeIgnore('Compagnon'), true);
+  assert.equal(typeIgnore('Bannière de Percepteur'), true);
+  assert.equal(typeIgnore('Idole'), false);
 });
 
 test('conditions : ET de stats lu, OU et inconnus refusés', () => {
